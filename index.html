@@ -103,7 +103,7 @@
 </div>
 <!-- Brand Logo -->
 <div class="flex-1 flex items-center justify-center">
-<img alt="GUTÊ" class="h-9 sm:h-10 max-h-12 w-auto object-contain select-none cursor-pointer" id="brand-logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHFePU0_WJlBN7NpCkNUB0K5PYnLGOIhH6LgcGvsGlw7_CWdAUc9Z8_Fh9-1D0rY3qKUV4QQZf7NP10vdU6j8hh0tgi66BM_rXiOTQQsS0wWrIWiTW3bDA4-DFvZ1xBG5l4C9G2VLVbJyCN9d5j6XGTrshLq6JJFwRUH5zABJMPnUYWf8CphCn7YxlJ2M_FdpJKY3o_Ssz3dzdQVn0xmPCkrp-OYU7YKwFg0VcQCfesjI-9Cp30ydT"/>
+<img alt="GUTÊ" class="h-9 sm:h-10 max-h-12 w-auto object-contain select-none cursor-pointer" id="brand-logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWzpHDiH_OCky91wbAS4xXr-USEaZ5FOMi_Fh5OvecsUpRkSwimd4-mjFupyvd6pCAnVrHa0VC_bTmNsVXi5M44Qe4GoTrKLneMUo5mgtkXnPnYxQ8atG2QfA5g1ssdxQoBvNcXTJXe3Gfn0IDTnDgqNZWL1_DCEi3y6stTLeczHo9FW_CuRbGvHhG8-uMsASl1Q4wi1_kXxmChXFvKSpHs5kQOD97dZi7oZ-wlsFSNmeuFR4v-izn"/>
 </div>
 <!-- Zoom Controls -->
 <div class="w-16 flex items-center justify-end gap-1.5">
@@ -179,6 +179,11 @@
 <!-- Modal Box -->
 <div class="relative z-10 w-full max-w-sm mx-auto bg-surface-bright rounded-t-2xl shadow-2xl border-t border-surface-container p-5 pb-safe transform transition-transform duration-250 translate-y-full" id="modal-sheet">
 <div class="w-9 h-1 bg-outline-variant/60 rounded-full mx-auto mb-4"></div>
+<!-- Item Info Header (Exibição exclusiva no modal) -->
+<div class="text-center px-2 mb-4 pb-3 border-b border-surface-container/60">
+<p class="font-label-sm text-[10px] tracking-[0.2em] text-on-surface-variant/70 uppercase mb-1 font-semibold" id="modal-item-collection">GUTÊ</p>
+<h3 class="font-headline-sm text-base sm:text-lg text-primary font-medium tracking-tight font-serif" id="modal-item-title">Nome da Peça</h3>
+</div>
 <div class="flex flex-col gap-2.5">
 <!-- Option: Minhas Peças -->
 <button class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl border border-emerald-500/30 bg-emerald-50 hover:bg-emerald-100/70 text-emerald-950 font-medium text-sm transition-all active:scale-[0.98]" id="btn-select-my-pieces" type="button">
@@ -199,6 +204,10 @@
 <!-- Option: Remover Seleção / Limpar seleção -->
 <button class="w-full py-2.5 text-center text-xs font-medium text-rose-700/80 hover:text-rose-900 transition-colors hidden" id="btn-remove-selection" type="button">
           Remover seleção
+        </button>
+<!-- Botão Fechar -->
+<button class="w-full py-2.5 mt-0.5 text-center text-xs font-medium text-on-surface-variant/70 hover:text-primary transition-colors border-t border-surface-container/60" id="btn-close-modal" type="button">
+          Fechar
         </button>
 </div>
 </div>
@@ -268,7 +277,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Curated Jewelry Items: 21 Convexo items + 5 Áurea items
+      // Curated Jewelry Items: 21 Convexo items + 5 Áurea items + 3 Puffer items (Total: 29)
       const JEWELRY_ITEMS = [
         // Coleção Convexo (21 peças)
         { 
@@ -418,12 +427,12 @@
           src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDil7913TmQ5mwLicO5wh7KdRJ4vAWiMyBSlZ4aSWCA5cAVucjUuTPX2VNq73JoQIjDr1j-i5XtEufBVhvYtzRkagtxUtPDPR2KpNyNrUs8fk3b5O7p06r3ZtFxPPjyVgfSGJ5f0HHLPU2KgXQbVgWkwzRPiwj2tarh9H0N33_cNb6x50J-lLNWi3ohA9m1omkHjAgeGs8AyFiolqt9XXajMSZDU1n1ExWOxb1DoZI2R1KGZizFXqDZ',
           link: 'https://colecionogute.com.br/produtos/brinco-concha-wild-m-white-12qm7/?entry_path=category'
         },
-        // Coleção Áurea (5 peças com links oficiais e imagens corretas)
+        // Coleção Áurea (5 peças)
         {
           id: 'item-aurea-1',
           name: 'Brinco Áurea P Preto',
           collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAE_Zxs2HgrG5wY3kqjs_JC1bct9QEp-dXTOuhVxC31h0_4KrgKqj4ptVdAc-OYSpxBN_20b8WLVv9H13o5_PovRpE7ZWkCRdIRn9wdv7G0Bm3ziRXmMHSPuaRzglNPDbKhfKeV8TbNF6YX9L4pndm77NSr0KS8XyIkI5Wj33FXzsZWvtkjuelnj3aN6xXminP4EKrx5O2erbzJ08ZaFkRdyJ0vJZ1CXJ4lXozN6WcXGTj5Pjltpmgq',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBK514e7EA1o_CzSHReQfvivngBfvW9X5PonBHlRNe5hQLaUU-Q44HgJKLB1yT0bRZpt87xllyQofaL4yxH6xdrRAQzjcN_mKx0zDA0jWMIBzNL9RbL-e9bxzCi3WirWaXaBSwkNQyhMupJZP9n_sl_iXnnxxnfSHu6EAqUSUgREQyJB0kRLr2aAu6OjU6zDmqedu6vO0VWpb0Ufg_FWtfzPGBeSvasGHKb97VaeNJOd9u0aveUax2G',
           link: 'https://colecionogute.com.br/produtos/brinco-aurea-p-preto/?entry_path=category'
         },
         {
@@ -435,7 +444,7 @@
         },
         {
           id: 'item-aurea-3',
-          name: 'Brinco Áurea P Branco',
+          name: 'Brinco Áurea Branco',
           collection: 'aurea',
           src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDLduln5POmD8RMwC7_Sf7HxLbKmeAMUcv1oeFrqcva5t1w91ywBbiOPchZEd7Yc6OBoqfcl04bxm6SDz86AsdJYZcy5uwZ8Ulm4IgpbE3oVEutrrXdtTcWl4dqKhPXfU3AsaNbwR93PUWVaMx0sOTwKOou_1TK3CBXnbpO3Dse3Mut0sjcHj2PNP9h7PcSXkj_U7g0WRRe1fes_Ms0CG8J3tWy5yaaGwL4O2roz4DobPzcVoj1rxqN',
           link: null
@@ -448,11 +457,33 @@
           link: 'https://colecionogute.com.br/produtos/brinco-aurea-m-preto/?entry_path=category'
         },
         {
-          id: 'item-aurea-5',
-          name: 'Brinco Áurea M Branco',
+          id: 'item-aurea-6',
+          name: 'Brinco Áurea G Cinza',
           collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAMTq5ZDmfm4A_ELe_KpnUPaCprI2oXgN3UUobvjN8eo00UVKLW_z-GvPi7OW-FnII2ktccczRiwHUtN1LJKNvDhdu7GFhVR2wuFt-7iqT0Fk7pLEkiVb2Qz3qmb9LLGQV32VaqV4lA9sHHxULPyJ5DYJwB2x56UdZzm8RKmSuP2TyqVPP8DuwBxlXwXsjmxZeL4ohaI04VIkoK_j2py-eNB1-TS7inkBy8j2PfAfXhRWDioV1e2Zoo',
-          link: null
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDGT8BFmgvE08LtN2PwTU8zSBUH9qIvj3fD9gLjaLAlqXmnYSjAUG7i-zApKkulz2sQMk8zU1Imo0GTKBnbOYY3Ag9O3GfrdOl2L28xbfLA8yf1fVe_8VgWAQrs6XLr48mst9KLlcdrnzKmYik7uy5OpOJzof4OiT2th5Rnwj7v-TJ1nzcLrZYbxc4uW1U9Ro5Fh7-colW5Y5UPg1vt1u6Nyjg_tr6qlzlh3luXvhS9wrUb8mucBPfk',
+          link: 'https://colecionogute.com.br/produtos/brinco-sela-cinza/'
+        },
+        // Coleção Puffer (3 peças)
+        {
+          id: 'item-puffer-1',
+          name: 'Brinco Puffer P Rosa Ballet',
+          collection: 'puffer',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC0qy-Ef0DDRtPozK-ICrHmjA2prnecTmB5aTTq3Sbbldsg_29-Ba_fFDyUSsaIOrw6WC6FDp6HZekGKU_2fPUz01XtdxZPy1eB8XtrJ6xi7l9fhXtkhZZaXauKaZG-ba-Io7WWTLVCI_cG2mddi5raLWyjdZwaunc-WBipHzz9DSBJvANdTJAOH-u2pUWdtU-_wmlLySMADrf5xrit6prp1-skXp0rurzJPN7u2cSqWS7yxylP2d5V',
+          link: 'https://colecionogute.com.br/produtos/brinco-puffer-p-rosa-ballet-1ixpc/?entry_path=category&entry_category_id=32146357'
+        },
+        {
+          id: 'item-puffer-2',
+          name: 'Brinco Puffer M Rosa Ballet',
+          collection: 'puffer',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBXfBCfFvWbxyd2J2Kx4l_xEXhZ6R4elR6NXtffXR702xBVjrz3-CmyR-JcFFncaWHXuxJtakwZ9M3tQoEUHQMExPT8xmcBRTP-L2rn-nH0Of2-2ehtwN0FDHy7qtuCVmtoStk04quReoGeZtgULQxv4ig92FPfUjugHwXWXn2AYQhvT_FU2v0Wt_jSCcbIj3-bWpVfWoDG9_xD5KbGnPs6YnvwT9yeaurEXyYB64-Y7nHHZ3dtBzaW',
+          link: 'https://colecionogute.com.br/produtos/conjunto-brinco-puffer-p-colar-puffer-rosa-ballet/?entry_path=category&entry_category_id=32146357'
+        },
+        {
+          id: 'item-puffer-3',
+          name: 'Brinco Puffer G Rosa Ballet',
+          collection: 'puffer',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA7aOKLWrE2zwiEB7WU-d3_dhrszF9mT3p9TVgQiNdd56csjzEPnG7wmKrZwFV-Gqar3N9uB8gW5lBES9PqPqUyWFNvl1Klr7t8NFdJ7I1-u5PGb2iy9XEpzMq1OxqhUqf7ssEB0qk0t9qUsry1fzQXbgc4Dzun9HqLDe8mJ-qmx4ykXg-03qzzimT4wnkoBcJfqF8fx75kf8VE0rHs1duxNvAWSDePQFNGsk-Y47JPN6VVa4SPjdd-',
+          link: 'https://colecionogute.com.br/produtos/brinco-puffer-g-rosa-ballet-icj21/?entry_path=category&entry_category_id=32146357'
         }
       ];
 
@@ -461,16 +492,16 @@
         { id: 'geral', name: 'Geral', description: 'Todas as peças' },
         { id: 'convexo', name: 'Convexo', description: '21 peças' },
         { id: 'aurea', name: 'Áurea', description: '5 peças' },
+        { id: 'puffer', name: 'Puffer', description: '3 peças' },
         { id: 'croma', name: 'Croma', emptyNote: 'Em breve' },
         { id: 'corcel', name: 'Corcel', emptyNote: 'Em breve' },
         { id: 'geo', name: 'Geo', emptyNote: 'Em breve' },
         { id: 'mist', name: 'Mist', emptyNote: 'Em breve' },
         { id: 'icon', name: 'Icon', emptyNote: 'Em breve' },
-        { id: 'puffer', name: 'Puffer', emptyNote: 'Em breve' },
         { id: 'celebra', name: 'Celebra', emptyNote: 'Em breve' }
       ];
 
-      // Restore collection state from cookie/storage (supporting both legacy and updated keys)
+      // Restore collection state from cookie/storage
       const savedCollection = getCookie('gute_active_category') || getCookie('gute_selected_collection');
       let selectedCollectionId = (savedCollection && COLLECTIONS.some(c => c.id === savedCollection)) 
         ? savedCollection 
@@ -515,9 +546,12 @@
       const modal = document.getElementById('options-modal');
       const modalBackdrop = document.getElementById('modal-backdrop');
       const modalSheet = document.getElementById('modal-sheet');
+      const modalItemTitle = document.getElementById('modal-item-title');
+      const modalItemCollection = document.getElementById('modal-item-collection');
       const btnSelectMyPieces = document.getElementById('btn-select-my-pieces');
       const btnSelectWishes = document.getElementById('btn-select-wishes');
       const btnRemoveSelection = document.getElementById('btn-remove-selection');
+      const btnCloseModal = document.getElementById('btn-close-modal');
       const badgeMyPieces = document.getElementById('badge-my-pieces');
       const badgeWishes = document.getElementById('badge-wishes');
 
@@ -600,7 +634,7 @@
         });
       }
 
-      // Card Creation
+      // Card Creation - 100% minimalista na grade, sem nenhum texto/identificador sobre ou sob a imagem
       function createCard(item, showBuyButton = false) {
         const status = itemStatusMap[item.id];
         const card = document.createElement('div');
@@ -628,7 +662,7 @@
         imgWrapper.appendChild(img);
         card.appendChild(imgWrapper);
 
-        // Buy button rendered exclusively for "Meus Desejos" if link exists
+        // Buy button rendered exclusively for "Meus Desejos"
         if (showBuyButton) {
           if (item.link) {
             const buyBtn = document.createElement('a');
@@ -640,15 +674,19 @@
               <span>COMPRAR</span>
               <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
             `;
-            // Prevent card click modal trigger when clicking buy button
             buyBtn.addEventListener('click', (e) => {
               e.stopPropagation();
             });
             card.appendChild(buyBtn);
           } else {
-            const unavailBadge = document.createElement('div');
-            unavailBadge.className = 'w-full py-2 px-3 rounded-lg border border-outline-variant/30 bg-surface-container/60 text-on-surface-variant/60 text-[10px] font-medium tracking-widest uppercase flex items-center justify-center';
+            const unavailBadge = document.createElement('button');
+            unavailBadge.type = 'button';
+            unavailBadge.disabled = true;
+            unavailBadge.className = 'w-full py-2 px-3 rounded-lg border border-outline-variant/40 bg-surface-container-high/60 text-on-surface-variant/50 text-[10px] font-medium tracking-widest uppercase flex items-center justify-center cursor-not-allowed select-none opacity-80';
             unavailBadge.textContent = 'INDISPONÍVEL';
+            unavailBadge.addEventListener('click', (e) => {
+              e.stopPropagation();
+            });
             card.appendChild(unavailBadge);
           }
         }
@@ -666,7 +704,6 @@
         catalogContainer.innerHTML = '';
         let filteredCatalogItems = [];
         if (selectedCollectionId === 'geral') {
-          // Geral shows all items (21 Convexo + 5 Áurea)
           filteredCatalogItems = JEWELRY_ITEMS;
         } else {
           filteredCatalogItems = JEWELRY_ITEMS.filter(it => it.collection === selectedCollectionId);
@@ -697,7 +734,7 @@
           });
         }
 
-        // Meus Desejos (Shows all user wishes, with refined buy button)
+        // Meus Desejos (Shows all user wishes, with refined buy button or elegant disabled button)
         wishesContainer.innerHTML = '';
         const wishesList = JEWELRY_ITEMS.filter(it => itemStatusMap[it.id] === 'wishes');
         if (wishesList.length === 0) {
@@ -713,7 +750,15 @@
       // Modal Controls
       function openModal(itemId) {
         currentSelectedItemId = itemId;
+        const currentItem = JEWELRY_ITEMS.find(it => it.id === itemId);
         const currentStatus = itemStatusMap[itemId];
+
+        // Atualizar o nome e coleção exclusivamente dentro do modal
+        if (currentItem) {
+          modalItemTitle.textContent = currentItem.name || 'Peça GUTÊ';
+          const collObj = COLLECTIONS.find(c => c.id === currentItem.collection);
+          modalItemCollection.textContent = collObj ? `COLEÇÃO ${collObj.name.toUpperCase()}` : 'GUTÊ ACCESSORIES';
+        }
 
         if (currentStatus === 'my-pieces') {
           badgeMyPieces.classList.remove('hidden');
@@ -744,6 +789,9 @@
       }
 
       modalBackdrop.addEventListener('click', closeModal);
+      if (btnCloseModal) {
+        btnCloseModal.addEventListener('click', closeModal);
+      }
 
       btnSelectMyPieces.addEventListener('click', () => {
         if (!currentSelectedItemId) return;
@@ -806,7 +854,7 @@
       ];
       
       const savedZoom = parseInt(getCookie('gute_zoom_level') || getCookie('gute_zoom_index'), 10);
-      let zoomIndex = (!isNaN(savedZoom) && savedZoom >= 0 && savedZoom <= 2) ? savedZoom : 2; // Default 1 coluna (imagem ampla)
+      let zoomIndex = (!isNaN(savedZoom) && savedZoom >= 0 && savedZoom <= 2) ? savedZoom : 2; // Default 1 coluna
 
       function applyZoom(index) {
         const containers = [catalogContainer, myPiecesContainer, wishesContainer];
