@@ -103,7 +103,7 @@
 </div>
 <!-- Brand Logo -->
 <div class="flex-1 flex items-center justify-center">
-<img alt="GUTÊ" class="h-9 sm:h-10 max-h-12 w-auto object-contain select-none cursor-pointer" id="brand-logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXcm_g-Ym_8B6ibVfl_ZBrrDWK2ItsDDN7nZekJDrA-6mFYZWgZArbmC7MnazeHES-qobFpuWGGhwmdo8Oz32cwVDAF57FWhkwyXJhnlOO-H8qifhoLVIpPGC0GfzDYHiwsNpmKjSoa_8C8a3fgRRaIzW81Q-nUYfjN1hyZ_D0HMmO5aBxMdK5wLMROYbomeDSlsXXCumzv1b0JQNi83vBOOQW5XU4a-kfOQie20uc1rjWf99P791Y"/>
+<img alt="GUTÊ" class="h-9 sm:h-10 max-h-12 w-auto object-contain select-none cursor-pointer" id="brand-logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWzpHDiH_OCky91wbAS4xXr-USEaZ5FOMi_Fh5OvecsUpRkSwimd4-mjFupyvd6pCAnVrHa0VC_bTmNsVXi5M44Qe4GoTrKLneMUo5mgtkXnPnYxQ8atG2QfA5g1ssdxQoBvNcXTJXe3Gfn0IDTnDgqNZWL1_DCEi3y6stTLeczHo9FW_CuRbGvHhG8-uMsASl1Q4wi1_kXxmChXFvKSpHs5kQOD97dZi7oZ-wlsFSNmeuFR4v-izn"/>
 </div>
 <!-- Zoom Controls -->
 <div class="w-16 flex items-center justify-end gap-1.5">
@@ -178,11 +178,11 @@
 <div class="absolute inset-0 bg-primary/25 backdrop-blur-[2px]" id="modal-backdrop"></div>
 <!-- Modal Box -->
 <div class="relative z-10 w-full max-w-sm mx-auto bg-surface-bright rounded-t-2xl shadow-2xl border-t border-surface-container p-5 pb-safe transform transition-transform duration-250 translate-y-full" id="modal-sheet">
-<div class="w-9 h-1 bg-outline-variant/60 rounded-full mx-auto mb-4"></div>
-<!-- Item Info Header (Exibição exclusiva no modal) -->
-<div class="text-center px-2 mb-4 pb-3 border-b border-surface-container/60">
-<p class="font-label-sm text-[10px] tracking-[0.2em] text-on-surface-variant/70 uppercase mb-1 font-semibold" id="modal-item-collection">GUTÊ</p>
-<h3 class="font-headline-sm text-base sm:text-lg text-primary font-medium tracking-tight font-serif" id="modal-item-title">Nome da Peça</h3>
+<div class="w-9 h-1 bg-outline-variant/60 rounded-full mx-auto mb-3"></div>
+<!-- Item Name Header in Modal -->
+<div class="mb-4 text-center px-2">
+<span class="font-label-sm text-[10px] font-semibold tracking-[0.2em] text-on-surface-variant/70 uppercase block mb-1">GUTÊ • Coleção</span>
+<h3 class="font-headline-sm text-base sm:text-lg text-primary tracking-tight font-serif leading-snug" id="modal-item-title">Nome do Brinco</h3>
 </div>
 <div class="flex flex-col gap-2.5">
 <!-- Option: Minhas Peças -->
@@ -205,10 +205,10 @@
 <button class="w-full py-2.5 text-center text-xs font-medium text-rose-700/80 hover:text-rose-900 transition-colors hidden" id="btn-remove-selection" type="button">
           Remover seleção
         </button>
-<!-- Botão Fechar -->
-<button class="w-full py-2.5 mt-0.5 text-center text-xs font-medium text-on-surface-variant/70 hover:text-primary transition-colors border-t border-surface-container/60" id="btn-close-modal" type="button">
-          Fechar
-        </button>
+<!-- Option: Fechar Modal -->
+<button class="w-full py-2 text-center text-xs font-medium text-on-surface-variant/70 hover:text-primary transition-colors" id="btn-close-modal" type="button">
+  Fechar
+</button>
 </div>
 </div>
 </div>
@@ -277,9 +277,9 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Curated Jewelry Items: Convexo + Áurea (sem duplicatas)
+      // Curated Jewelry Items: Convexo + Áurea (todos os brincos Áurea com tamanhos e cores estritamente vinculados a 'aurea')
       const JEWELRY_ITEMS = [
-        // Coleção Convexo (21 peças únicas)
+        // Coleção Convexo (21 peças)
         { 
           id: 'item-new-1', 
           name: 'Colar Concha Wild Metalizado',
@@ -427,78 +427,154 @@
           src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDil7913TmQ5mwLicO5wh7KdRJ4vAWiMyBSlZ4aSWCA5cAVucjUuTPX2VNq73JoQIjDr1j-i5XtEufBVhvYtzRkagtxUtPDPR2KpNyNrUs8fk3b5O7p06r3ZtFxPPjyVgfSGJ5f0HHLPU2KgXQbVgWkwzRPiwj2tarh9H0N33_cNb6x50J-lLNWi3ohA9m1omkHjAgeGs8AyFiolqt9XXajMSZDU1n1ExWOxb1DoZI2R1KGZizFXqDZ',
           link: 'https://colecionogute.com.br/produtos/brinco-concha-wild-m-white-12qm7/?entry_path=category'
         },
-        // Coleção Áurea (8 peças únicas: P Preto, P Vermelho, P Branco, M Branco, M Preto, P Rosa Gloss, M Rosa Gloss, G Rosa Gloss)
+        // Coleção Áurea (20 peças com imagens oficiais vinculadas)
         {
           id: 'item-aurea-1',
           name: 'Brinco Áurea P Preto',
           collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBua8byw5cGWgW35ESB0LR3FMbWkRz5ndnbkuL9gkZoJGTrbcSOHRK2VVTufBd0TrvY1o2WmCFb8PXf6kSjCIFePiOT5tt4dkGh-otnxbhVU6JfNGVOYBK2ICkrv7s7FFa9oio0EBIp45nJW65wPG2f79q5ehS8xrffBS6CX3N8mNRY-DJJHXp5GqPkukI9GIp995bK7--bWnbckgKDX5c3PF55BOJrQeFtY5HtyJ9PE0USaz2fAfVz',
-          link: 'https://colecionogute.com.br/produtos/brinco-aurea-p-preto/?entry_path=category',
-          available: true
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDfNFan8b4CGP7SubxbckfT16eQMGNtcXo9WxOHO19YO2HSpGxk60vUGFrKH001Kh6xZULyTJsU9hOE881u0IU_mKEHPOMIQ2-GcCUaEIhU2xDOr7jiIl4i2PgH1EnaPWNs0jbnagbfQF62n7HRW6QDvMnHe5VTjXKHFa_ZNEHsk0M8-buPYEBEnyRZZZCthTFX9kJ2RNYQoAc_18J3-yqq0gjTIl-xqsCwyYpWHzLeRLmWOTpcchQz',
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-p-preto/?entry_path=category'
         },
         {
           id: 'item-aurea-2',
           name: 'Brinco Áurea P Vermelho',
           collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBRuymB4C_LhH_6Zw0DgpmX3qwYFFWXOSmoF9FhOI0jpCcYCuvo7t9C_TGM7iIf0OsAj3Rgz0X9USfmAKU9luFlsgPXgr55VWToiajhMfnm904bXC54JHM66NK8aZr75IBJ4Md9hkgDXEVvSr8u9ZUIzq-Jqdy8CM6m4DjFICwjs_GNpol-mrzjRV61cgFL_ESJTyuSJwTKVvTnvCxAiEU8znCGt9kCw_oJIYj8rMEe4j35jain5_2d',
-          link: 'https://colecionogute.com.br/produtos/brinco-aurea-p-vermelho/?entry_path=category',
-          available: true
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDmd1JZZnc7LUCjrlqbhPcwYjK_5D6d6ZqYj3QzKefutQYCKNYXzclFsU_VlTeN8sn3Ktkz9bquYlaagasjEwRONxedXRoGEnJIuzWa4nbkskNtAiI6wfFp-J0-kP8v-az_pxYEeppjifkSt5qrnkkGuICcM3YfbId_2Awcs5FDoudka6DiB9sQdcPwxDGNEXUux8OzzAWbtsq0jInOyod2jt8s-OqQajXoTcqJaXSF_ABgD3_URdGU',
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-p-vermelho/?entry_path=category'
         },
         {
           id: 'item-aurea-3',
           name: 'Brinco Áurea P Branco',
           collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDhQI02wl5Xa-4sL3iwoRQFlNo3X2ejiDMWCn16wlGw1ciZwJZLoDeFgVQ5rqyN9cDMdAnjHOkDOhi79FfB8GBL8IAzD57hutXyGwFF7FiDw4cH_lQlUHmSg_4yPuZlC8IamZJzD3LFybI-pY1l6gMPDDILZqr1jf-IO1UL5C5aw8Tc_t7JZ-gUFXKVF8Rf2O6JFA-3KYUrCjw1oWpSL9-EFKttBFmznbw_aMWhEBPIFFqwRFUxvhPU',
-          link: null,
-          available: false
-        },
-        {
-          id: 'item-aurea-m-branco',
-          name: 'Brinco Áurea M Branco',
-          collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBmCqBkGNUCsHq_Xn28k41bcfR6-MH_PWDmq1DGqw8O1qHe9G4buVkElg7RHrIyvUtrSFydRIaC2lmwJE02YW2NM6ERBB3vAjtuDurvokdmb8L2PUJEevdPqD_oX__56barV2uwz846Mft7txK34CzkNJ-KN2rmfRV5n0tzfAdIBydVu5tnPvx0UedqUCjnCSzXxzt9mywkQZE9FCI1cq8X-fKS4FkGxqj6dgZlx7BXo5FxxwmTt7ty',
-          link: null,
-          available: false
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCF1nNGUaaR2HAixN956OFoWpt4xUUuQ2NsPJWbah-ibUdL2KZAYm0qwGZlalEwZdpg3IsZlPpJntBjsXX5_yVir9959QXRVO1H-fKm8COccYNNd0pCwGxXuHgRNG0AxPz2RJwgRgQ_2dgACLdVAyQVZPAWJSqX1qFUJL2D3bdbZeSerRsWAD-5zJeqturSFNQuwjxHK2kJ3llugXaFHuNS4aTdScDLfYb6MW-EsuNe9yO_FWAFHAFx',
+          link: null
         },
         {
           id: 'item-aurea-4',
           name: 'Brinco Áurea M Preto',
           collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDrbKLGs7XFUl9vvht1pIoxFfVYN1OlkiEQRLdSpFr0tEoQK5SvB2KNz0tCL717SX2yShU6icIaTod5q6S7pKVhiFnydnwcHoXh23fg_x5ivc25m7PpljMEkKNVWZj9q-P7LS1xUMzAkMao_rlz2lAIZknmXykaLbWVPhXGqrwF5eAPBJlvOPeSEsBn35gCD_PnHXJ9oNYLZE8bMSprqObWth35e3nQ-CoMW-WfsDAASFzkDEwXf4lS',
-          link: 'https://colecionogute.com.br/produtos/brinco-aurea-m-preto/?entry_path=category',
-          available: true
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAV3RuyKCsi6fO3E8mAozrHvGd9UQ00MueKS0rPgsVkdQb5JPreh9_qzAOg0bgJBFi_W2USsKsQ93hQBuxxDK2Q7kHpxMTDLuN9797Uv5vCRw2vt7boTJsdN6WJ6aKDwUaM0QA3sdrj35Pn07CqxdbaYoH0Wm0EfDWv4goaPO0_K0RxSFxE8wLMgh_Jp6tRMj8OxwH5axv5ghJ-zaZDm7rei8TsD6UZkZioS3Hn9BxL1h4mbX-9XXDV',
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-m-preto/?entry_path=category'
         },
         {
-          id: 'item-puffer-1',
+          id: 'item-aurea-6',
+          name: 'Brinco Áurea M Branco',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAbOe8Bun3kmrCcaNgYW-Lj6BVxCTHkEbACS5yN5zAp5m57QxkYMHVBccgVykLemlVgVSkj4RThSmntEvl06ZpjWiUfE7uQNBzG5wyKa_YpbUBxvpnPYa0hhMobGiFkk8YMoMockGZzoNkegx8BZhSE5UQzqU38Rnp4SV3d_OrNdkzQ2FW21neGlaKVgynocpsiZNhrSK4dXMP_trWyrX6Iq4Gotr1ITXfw-r2HglxZo2LztRri5njr',
+          link: 'https://colecionogute.com.br/produtos/brinco-sela-cinza/'
+        },
+        {
+          id: 'item-aurea-7',
+          name: 'Brinco Áurea Maxi Rosa Gloss',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD9wCzcSYweILyXj9Ef_BfzTor1nRAPMtZodJ3QNGpEm6HjkKlDNtwvD4GhRrlvisi5JUTo6irrDPVgDdHmx89X71NOwywgyRkjQD6M5e398YTFWK-8Gh5ou0SYVQQ9-kJrkJlTOlQyWGdfnXwu3rqmaCDVM3262rgAREGBvQKLksdp1tJKB-9bwEfz5fvncSlpy3kKnbkhv1czvESZHv57JD4wkM5KAL243BcfJR42PNSXPUq94oS-',
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-maxi-rosa-gloss-kv3st/?entry_path=category&entry_category_id=32146358'
+        },
+        {
+          id: 'item-aurea-8',
+          name: 'Brinco Áurea P Dourado',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBUx_jnQd7yrFPb2xZ_O1euQdEYA17agVurdaXHRmHJfqtGIQiPJVB19aHPeMuoZNLXXBKNNeevISikYVhF_NX72Wo2IFjMxLfyvHH2iBra_FpS_aiof08DvuRH-sO0TUxREMgHonCE0GTq_URXS8l3DJvFFZfecbBBhD9uqw0XkUEG8cbJ0FMxHlFEryjuGMDrZQKYRGcupftUt_RmQDKEp0aOc-1DGrtT_2v7ZBsCBA4Ozf3MGJ1X',
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-p-dourado/?entry_path=category&entry_category_id=32146358'
+        },
+        {
+          id: 'item-aurea-9',
+          name: 'Brinco Áurea M Dourado',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC72I7KxZqkZcpX9ldcaVIX2hgXhrYMTKBlZWWP-aIdLdwMtMxVRVqXEPQhhFILToQj7iEkpA2fNaXBf1e46MQyx2qKG1TKATrZfQ3HkJ1kg8YFkbd0-HKISV_ngohIoVGNhoz1oA6DRYIs2hpHs0P5bVrAGfqrxQpSqrEFVXr9rbu8mpK9fdql4YIr-BheG1PfZSoJYn0XYiNWWLZT_ghlf8_6Vsdda47r1uqWKCjTroySBoMUZypO',
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-m-dourado/?entry_path=category&entry_category_id=32146358'
+        },
+        {
+          id: 'item-aurea-10',
+          name: 'Brinco Áurea G Preto',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDgr9z0ziCooqX3CA922ZceIbEpRTh1O5c0nlcFghdw2iXThiX16iPzCttt5WdokWxKn-Zd0cLrUX90aj8mhLuUgZjJ_-rsb_JztXWOi2kcqmmvy-pJWhHWxSYbe5NzQGkUwv-1wmB5nvtSFqRP9yl_Uyz_qg7004q8zh_cAN82D8-E56iDXBHK8yqdWirCM4dhtnuQG5GK_qqEDLXh70W__cZL8YKQnV9j-ozLu_FS6qWAv1_M2y0w',
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-g-preto/?entry_path=category&entry_category_id=32146358'
+        },
+        {
+          id: 'item-aurea-11',
+          name: 'Brinco Áurea G Vermelho',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDFyRz6uMM0OIGoN786_hF4fjI7wQ7yl9h48mJrmshkCr51oXOSUpogWElxqwQYTyAy1MCNWHJoILqHEaN37ySIKC2kVaCZtHg2TP_6_PbBAW6QaDzm0aTX4zua40f1PV_208DZDMPRGmDl2ppHRA-4cwlByD3r5_TcwiGIrLnn3kBpOAap1zd-OIqdB2fR5ImfiH4UvSNaKC-E3DaEXgoT02nzBL8Nqw5W285Cl0qT2nBw3FM1hLCV',
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-g-vermelho/?entry_path=category&entry_category_id=32146358'
+        },
+        {
+          id: 'item-aurea-12',
+          name: 'Brinco Áurea G Branco',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAt8luMd0qsGT43qehjyiePkjqsHHb7qL_sTRY1Q7IGU4jlSbc4_2sLQn1FjMqMvyx9sNynzvb_ohn5Pfm6RNzhBWjw8rzH767HpXZRwGOh5qtl3zL7TLr6ZnuG3_rlm2hlXM1zFzdSzvfrp97_JfdgmsDHlILPrsMSh4U0wgZ6HsRqo40CNhHjO90z-aRg73cgC324UCRShjPYgwKciUx286FPKmE_KW20-zHv6dRtNnhZSQVD8GvT',
+          link: null
+        },
+        {
+          id: 'item-aurea-13',
+          name: 'Brinco Áurea G Dourado',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCrwk9sh5us2d5_VcycMgcfOAVCUBXmXO6sxVkgZ8oldLoedXLEtrD6ya4N188hbp-y_WaiOECB9-Snii5HZ2EXEtS20O4U5BxVH75Yko7gk7mLFNzdGJViutywk9hD_hjGT1oeKPuEHjhH2dmHOc3OByTX7KYcCcOmczH4RPUEtd5e8f8SefhJUEUGdA1Jjr0asxQVnCoh_is9de9p0-s_79UgqD9T56ngj_keYwcURVDVnp542fV0',
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-g-dourado/?entry_path=category&entry_category_id=32146358'
+        },
+        {
+          id: 'item-aurea-14',
+          name: 'Brinco Áurea Maxi Preto',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD_A0FUhtZg0AnFGl69ZJTc3Sn9GzM-zlt6SF9hbq8K3NUi19qrVY9ZcrO3gtMfWEzw3_wbZfKhtmZvFJxLbnbyygd09yD7JI65PBEqIlziloSOQiKExLD47rop61e7VHNhOA2NLbvTzxwEcWQlVOtAyvYDl21-JEKsImw185KTguHmw2BIvjcb9lL8nmR6aMfuN58vBhPTOrhXlx4hRcFtZfi6OxXtz78MNsc0uKU9CSdFqvFrf9UV',
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-maxi-preto/?entry_path=category&entry_category_id=32146358'
+        },
+        {
+          id: 'item-aurea-15',
+          name: 'Brinco Áurea Maxi Vermelho',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDKS0fD7GbagLF3uy9butkNaFKGRtJY24Ow-lj-xD4gVoUmCpnTNH5bES-Ba5yh1S1kCiBXNw19S-0R7p_c8ajQpcFemDf79w1E6MC_gsvGJvesPrWAp29kWCTbZWjaOo3N0CVC1kDRg0f_s5P_9PbFAu1LBExKtbNYIrEyKM4JMytS4e1EMvU9VVetoLACvn79b0jdYI0LeAacSx8G8LkVBQDAkzeAcdKH1jeE_FPhTm2pOKd8xr-W',
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-maxi-vermelho/?entry_path=category&entry_category_id=32146358'
+        },
+        {
+          id: 'item-aurea-16',
+          name: 'Brinco Áurea Maxi Branco',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBSZ-pKzXWZ3ydXHxQJ5XvumK98r41WYYz0vhHtemtbSYg5EwNtkD72wyApZZPWuALw_7uthgZ0VenzkchVaOQjvBusALwFRbsbgtQKYjImozfFm_lvxq_Ka3Xh6PR2MWLSxroLM05GfFsltQBnd1VvzVE4lOaKVJTY1HVjPpqFGfrQTOY67-S7MLze0GEQP2gT2D3_s2pLICk7zGEBt3abPZbhiB8R7EJ3DTpEXKsa06vGJ2aTww-S',
+          link: null
+        },
+        {
+          id: 'item-aurea-17',
+          name: 'Brinco Áurea Maxi Dourado',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCjmnZMeKWlhtJC70lAb0naT---V3xVhi41jYU2Kw_c5kcMB5kssD1LOvfNirbfdZoYsQ19UEpkFLpE5go2p6W46OG6RvQ5RUFUrPEfK_yLgjnvdPrrWNpFuLBaHxwLlEVxnpsi21Z9CqM0HENhG61x3D8R--9E0MHsUgur94WB4vx8186mtPwNDD9i3KbMsWt5HEE1KTTPxRWyqKhnZ9KyYnD3pQ9v3wE0tN0G4d4NG-IhizhEm2nL',
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-maxi-dourado/?entry_path=category&entry_category_id=32146358'
+        },
+        {
+          id: 'item-aurea-18',
+          name: 'Brinco Áurea M Vermelho',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDclBe5dzC0JkVL5d557V7rECEearDTChK_mWpYjTyiiI-n7O0m9x2kEcDCZsULF9uX8m23Mwej5fDmkIbA7DQfhFAm-4NknLI6JUvFtpUOHubGqQCkh64eGY40E4VIK4VtpOZGl4DWp0LNr6lZkZoE-VnYvxBh5KQ5j6M_B49pKsfpQ5loPreJL0GuV73_ikU6JdDTC4cB6idxBgjampTIWcbYPX86hy8SWQq1HdYLUm3XrlQ2Zt7p',
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-m-vermelho/?entry_path=category&entry_category_id=32146358'
+        },
+        {
+          id: 'item-aurea-19',
           name: 'Brinco Áurea P Rosa Gloss',
           collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCK2WEvAgr5w6XJCQk3Si9OHU8y57Hoi-Oc5Xa8ZXlAU6DWfbcBoISvpH2Uy2TgR-YNZATd11q4kKevtjuFDH2FSbfN8uCUJsV8vJ7P-W-QWRi_C7HYcqJg9cSNp0ccF3YJeqU8pQSRQwXR3neqLsjdCYP-hj-QC26j7QGpPcBN6kTb5_Fj60soCcrgNMr6p0vD8g5jPtKbyaWu_1J-5RtuCkApL3sIX7_-Dq0EWPBvRCh0jEXhetg8',
-          link: 'https://colecionogute.com.br/produtos/brinco-aurea-p-rosa-gloss-8ey7n/?entry_path=category&entry_category_id=32146358',
-          available: true
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCgRgnuEoFj1HLxtfh8682mPksCFNemZMyC5h5KGV4Crvm3LrJy4aRdAGhnfJ9RyDrvE5WsTP8Bte9rMeSjQPM__klzbsPsr1z29wBTjy9ayO0WR1bsUbe1-rHePUSUSC1lQ_7hKXr6eyVoRTfFmu9K8V3KDuRPYkBgQmfuUFl1GLyx3GpE-Bz2sbh0_FzfnukLILcdSXxNuQNb-4_bHRnxHxTQyNoF9VKXh8dEEXdoeXoECyF4QK2k',
+          link: null
         },
         {
-          id: 'item-puffer-2',
+          id: 'item-aurea-20',
           name: 'Brinco Áurea M Rosa Gloss',
           collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC7broK5gBSkkbcfUNehHVMDPB6a8S0lK_6SLY9dHlkYinPifqVn0g_MBggcsSCt2JXLtTH4f5IukcRmwzWAE1GyZLSbAnwHShGepDj2qpRYy_Cag9DhQ0XAof0Zn9wB0P0kX5fIgHXSiow3Z9rV1a2WPFPhaFzp7kIHYSEHJsPvfUZNalI9HkJTHtGfRASEmew52lzLWkJEadJ4c-kw6N1nSekjjYyUezHPWiURSP6I5Ypo4aQqbBO',
-          link: 'https://colecionogute.com.br/produtos/brinco-aurea-m-rosa-gloss-t1wwi/?entry_path=category&entry_category_id=32146358',
-          available: true
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBjl0wlAIzP25JiqRy15EX2h9l5PndvomzahIsfODgdrJunH3KRPhaRzqEk6L0IsHacCIy5uyWNj5bIyoUhzbbr1_lUOZB27MpajW-3INrUFDnhRWklsuRfTA6TWmu2nU_UfYdjBClYPVgvnq2o3MMkI3ChLX-T15wllySj9_JWspxF3gsZjBpuG-paIo-5TuyohVK1Ft97XBiUkUwMwTrimDpOg8fxrKklFRuko8LKxYbOFxM3EEvg',
+          link: null
         },
         {
-          id: 'item-puffer-3',
+          id: 'item-aurea-21',
           name: 'Brinco Áurea G Rosa Gloss',
           collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBqkwH1lUtEdF7E5XfzRMGa1kZ6ksTEGV398enlgm3O_SNMUrcJM4KiDCgPaLbfBig2p19EXNNUpPSUIdGHY8KI4AN286DvEIaru9vzLJASJ4PWER6NhCRbzh4UkFGQsyXsFKyG5j4uCieWPupvlmzBK65q3RpnG7Ma1h_2hbVva7fURXwKYBoFb2R7zKTMq-sBFB28_sqOn_J2BZez4Ao_FigmWtSh3KRroLqSSGgd3Xrn-49oRbF1',
-          link: 'https://colecionogute.com.br/produtos/brinco-aurea-g-rosa-gloss-1eoy1/?entry_path=category&entry_category_id=32146358',
-          available: true
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCMCs4dbG41vMeVQoAOpZVosl9gRagOlE0LG2_pasj3tuvu6kx7jiNhB0L6NXkGeVWPC7UGnhJ2rslpsVHyNYDuKU9_22rSRgUMvdbA6CcdQ3Cexwu9NKUBqrcxqh3xjskT_-Ao-S08Yg_s_6EJL7Ps-Km2XIdgiErCxy5sbOmnUm5kQ1JnEu68O_1YKAx675xScXlWS_p01Nmb4J2dEdSuy0xXxJ83w0_iO-a_OIv8qHG2s20_9pJU',
+          link: null
         }
       ];
 
-      // Collections List Definition
+      // Collections List Definition (Áurea, Croma, Convexo, Corcel, Geo, Mist, Icon, Puffer, Celebra)
       const COLLECTIONS = [
         { id: 'geral', name: 'Geral', description: 'Todas as peças' },
+        { id: 'aurea', name: 'Áurea', description: '20 peças' },
         { id: 'convexo', name: 'Convexo', description: '21 peças' },
-        { id: 'aurea', name: 'Áurea', description: '8 peças' },
         { id: 'puffer', name: 'Puffer', emptyNote: 'Em breve' },
         { id: 'croma', name: 'Croma', emptyNote: 'Em breve' },
         { id: 'corcel', name: 'Corcel', emptyNote: 'Em breve' },
@@ -554,7 +630,6 @@
       const modalBackdrop = document.getElementById('modal-backdrop');
       const modalSheet = document.getElementById('modal-sheet');
       const modalItemTitle = document.getElementById('modal-item-title');
-      const modalItemCollection = document.getElementById('modal-item-collection');
       const btnSelectMyPieces = document.getElementById('btn-select-my-pieces');
       const btnSelectWishes = document.getElementById('btn-select-wishes');
       const btnRemoveSelection = document.getElementById('btn-remove-selection');
@@ -641,7 +716,7 @@
         });
       }
 
-      // Card Creation - 100% minimalista na grade, sem nenhum texto/identificador sobre ou sob a imagem
+      // Card Creation
       function createCard(item, showBuyButton = false) {
         const status = itemStatusMap[item.id];
         const card = document.createElement('div');
@@ -671,8 +746,7 @@
 
         // Buy button rendered exclusively for "Meus Desejos"
         if (showBuyButton) {
-          const isItemAvailable = item.available !== false && Boolean(item.link);
-          if (isItemAvailable) {
+          if (item.link) {
             const buyBtn = document.createElement('a');
             buyBtn.href = item.link;
             buyBtn.target = '_blank';
@@ -682,6 +756,7 @@
               <span>COMPRAR</span>
               <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
             `;
+            // Prevent card click modal trigger when clicking buy button
             buyBtn.addEventListener('click', (e) => {
               e.stopPropagation();
             });
@@ -690,8 +765,11 @@
             const unavailBadge = document.createElement('button');
             unavailBadge.type = 'button';
             unavailBadge.disabled = true;
-            unavailBadge.className = 'w-full py-2 px-3 rounded-lg border border-outline-variant/40 bg-surface-container-high/60 text-on-surface-variant/50 text-[10px] font-medium tracking-widest uppercase flex items-center justify-center cursor-not-allowed select-none opacity-80';
-            unavailBadge.textContent = 'INDISPONÍVEL';
+            unavailBadge.className = 'w-full py-2 px-3 rounded-lg border border-outline-variant/30 bg-surface-container-high/50 text-on-surface-variant/40 text-[10px] font-medium tracking-widest uppercase flex items-center justify-center cursor-not-allowed select-none';
+            unavailBadge.innerHTML = `
+              <span class="material-symbols-outlined text-[13px] mr-1 opacity-70">do_not_disturb_on</span>
+              <span>INDISPONÍVEL</span>
+            `;
             unavailBadge.addEventListener('click', (e) => {
               e.stopPropagation();
             });
@@ -758,15 +836,12 @@
       // Modal Controls
       function openModal(itemId) {
         currentSelectedItemId = itemId;
-        const currentItem = JEWELRY_ITEMS.find(it => it.id === itemId);
-        const currentStatus = itemStatusMap[itemId];
-
-        // Atualizar o nome e coleção exclusivamente dentro do modal
-        if (currentItem) {
-          modalItemTitle.textContent = currentItem.name || 'Peça GUTÊ';
-          const collObj = COLLECTIONS.find(c => c.id === currentItem.collection);
-          modalItemCollection.textContent = collObj ? `COLEÇÃO ${collObj.name.toUpperCase()}` : 'GUTÊ ACCESSORIES';
+        const item = JEWELRY_ITEMS.find(it => it.id === itemId);
+        if (item && modalItemTitle) {
+          modalItemTitle.textContent = item.name;
         }
+
+        const currentStatus = itemStatusMap[itemId];
 
         if (currentStatus === 'my-pieces') {
           badgeMyPieces.classList.remove('hidden');
@@ -862,7 +937,7 @@
       ];
       
       const savedZoom = parseInt(getCookie('gute_zoom_level') || getCookie('gute_zoom_index'), 10);
-      let zoomIndex = (!isNaN(savedZoom) && savedZoom >= 0 && savedZoom <= 2) ? savedZoom : 2; // Default 1 coluna
+      let zoomIndex = (!isNaN(savedZoom) && savedZoom >= 0 && savedZoom <= 2) ? savedZoom : 2; // Default 1 coluna (imagem ampla)
 
       function applyZoom(index) {
         const containers = [catalogContainer, myPiecesContainer, wishesContainer];
