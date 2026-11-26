@@ -277,9 +277,9 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Curated Jewelry Items: 21 Convexo items + 5 Áurea items + 3 Puffer items (Total: 29)
+      // Curated Jewelry Items: Convexo + Áurea (sem duplicatas, peças Puffer transferidas para Áurea)
       const JEWELRY_ITEMS = [
-        // Coleção Convexo (21 peças)
+        // Coleção Convexo (21 peças únicas)
         { 
           id: 'item-new-1', 
           name: 'Colar Concha Wild Metalizado',
@@ -427,62 +427,68 @@
           src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDil7913TmQ5mwLicO5wh7KdRJ4vAWiMyBSlZ4aSWCA5cAVucjUuTPX2VNq73JoQIjDr1j-i5XtEufBVhvYtzRkagtxUtPDPR2KpNyNrUs8fk3b5O7p06r3ZtFxPPjyVgfSGJ5f0HHLPU2KgXQbVgWkwzRPiwj2tarh9H0N33_cNb6x50J-lLNWi3ohA9m1omkHjAgeGs8AyFiolqt9XXajMSZDU1n1ExWOxb1DoZI2R1KGZizFXqDZ',
           link: 'https://colecionogute.com.br/produtos/brinco-concha-wild-m-white-12qm7/?entry_path=category'
         },
-        // Coleção Áurea (5 peças)
+        // Coleção Áurea (12 peças únicas: originais Áurea + os brincos rosas transferidos de Puffer sem duplicatas)
         {
           id: 'item-aurea-1',
           name: 'Brinco Áurea P Preto',
           collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBK514e7EA1o_CzSHReQfvivngBfvW9X5PonBHlRNe5hQLaUU-Q44HgJKLB1yT0bRZpt87xllyQofaL4yxH6xdrRAQzjcN_mKx0zDA0jWMIBzNL9RbL-e9bxzCi3WirWaXaBSwkNQyhMupJZP9n_sl_iXnnxxnfSHu6EAqUSUgREQyJB0kRLr2aAu6OjU6zDmqedu6vO0VWpb0Ufg_FWtfzPGBeSvasGHKb97VaeNJOd9u0aveUax2G',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBua8byw5cGWgW35ESB0LR3FMbWkRz5ndnbkuL9gkZoJGTrbcSOHRK2VVTufBd0TrvY1o2WmCFb8PXf6kSjCIFePiOT5tt4dkGh-otnxbhVU6JfNGVOYBK2ICkrv7s7FFa9oio0EBIp45nJW65wPG2f79q5ehS8xrffBS6CX3N8mNRY-DJJHXp5GqPkukI9GIp995bK7--bWnbckgKDX5c3PF55BOJrQeFtY5HtyJ9PE0USaz2fAfVz',
           link: 'https://colecionogute.com.br/produtos/brinco-aurea-p-preto/?entry_path=category'
         },
         {
           id: 'item-aurea-2',
           name: 'Brinco Áurea P Vermelho',
           collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCpoOLUanB-f0elK3zEx8bams-u7VLETG2yt1Vzpo0pNk-BCBP01ZK6UEyUqN4G7z-xTg8umCd85nhxnOx1TkcvVqdFRXqXq7sfPzHJBor4ukowsb086zgU-eS90QOFbz88q3dgfhn5t7aBlVgAoeDlWs_hMcpqoJO7wEo5K6uAmaL6vwjK0iYUjwOLe6LPEQ_duG-3h2MHQFiRb3rev47et7EdvopgTQSN14PUr2mvr0mu01wwTBLr',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBRuymB4C_LhH_6Zw0DgpmX3qwYFFWXOSmoF9FhOI0jpCcYCuvo7t9C_TGM7iIf0OsAj3Rgz0X9USfmAKU9luFlsgPXgr55VWToiajhMfnm904bXC54JHM66NK8aZr75IBJ4Md9hkgDXEVvSr8u9ZUIzq-Jqdy8CM6m4DjFICwjs_GNpol-mrzjRV61cgFL_ESJTyuSJwTKVvTnvCxAiEU8znCGt9kCw_oJIYj8rMEe4j35jain5_2d',
           link: 'https://colecionogute.com.br/produtos/brinco-aurea-p-vermelho/?entry_path=category'
         },
         {
           id: 'item-aurea-3',
-          name: 'Brinco Áurea Branco',
+          name: 'Brinco Áurea P Branco',
           collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDLduln5POmD8RMwC7_Sf7HxLbKmeAMUcv1oeFrqcva5t1w91ywBbiOPchZEd7Yc6OBoqfcl04bxm6SDz86AsdJYZcy5uwZ8Ulm4IgpbE3oVEutrrXdtTcWl4dqKhPXfU3AsaNbwR93PUWVaMx0sOTwKOou_1TK3CBXnbpO3Dse3Mut0sjcHj2PNP9h7PcSXkj_U7g0WRRe1fes_Ms0CG8J3tWy5yaaGwL4O2roz4DobPzcVoj1rxqN',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAHUPgBJr9bLqJWCBY-w16deLlwOZPJqVoiCy8ktnba2vr2UwBauHQ_TrGjY4_1w79F-6nJCoAEYKyCdOCEiI_xA5s4zENlJrFG-4qCEg4jGswM7udSq7anaftRwtlsrEKfLehhI0R0Bdtj4vJuADmCaSbSbmq3LTbWzffhiO3Va8HeRyyRi3N_6jhVMAX1gVTjmM6VWOmhrGo-X4EWKyrMObl_Ie1dJaXr9UzmI3WVTZ37aoQprLFD',
           link: null
         },
         {
           id: 'item-aurea-4',
           name: 'Brinco Áurea M Preto',
           collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBqez8JeNIUdh0ViP014-7-6TunviCPPOee_3DSXmcCKE5F5n4Se_E4R6WIl-trT78h6_26ioQ3VnE_ZTnCaYQepanKVHlalVEVTivQqLkEZBzKDuxeCC7JOh-A2zaSTxiqup0wtDHkJhUe5yWdavQWujf-YuwFVUPQzcYKn23ZUXkhkYqlNrGUnDlMcfLsgzlodBN1Vu17Wvsblf1bMaHKss8ljRdOUg8R6TeTE-uOmBMvU7DNHP3x',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDrbKLGs7XFUl9vvht1pIoxFfVYN1OlkiEQRLdSpFr0tEoQK5SvB2KNz0tCL717SX2yShU6icIaTod5q6S7pKVhiFnydnwcHoXh23fg_x5ivc25m7PpljMEkKNVWZj9q-P7LS1xUMzAkMao_rlz2lAIZknmXykaLbWVPhXGqrwF5eAPBJlvOPeSEsBn35gCD_PnHXJ9oNYLZE8bMSprqObWth35e3nQ-CoMW-WfsDAASFzkDEwXf4lS',
           link: 'https://colecionogute.com.br/produtos/brinco-aurea-m-preto/?entry_path=category'
         },
         {
-          id: 'item-aurea-6',
+          id: 'item-aurea-5',
           name: 'Brinco Áurea G Cinza',
           collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDGT8BFmgvE08LtN2PwTU8zSBUH9qIvj3fD9gLjaLAlqXmnYSjAUG7i-zApKkulz2sQMk8zU1Imo0GTKBnbOYY3Ag9O3GfrdOl2L28xbfLA8yf1fVe_8VgWAQrs6XLr48mst9KLlcdrnzKmYik7uy5OpOJzof4OiT2th5Rnwj7v-TJ1nzcLrZYbxc4uW1U9Ro5Fh7-colW5Y5UPg1vt1u6Nyjg_tr6qlzlh3luXvhS9wrUb8mucBPfk',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDV9ZSlLLBstahyDtpX-HHcrylg4YLj0BeoPuM0id_aNUXb6SnxPzhw5xP4jFCyew2yaCaUkzCnPuPYZiD0X5IGkGXFjWo2kXB8R0GAkc_OpoAg6gNIiG8pS-kLy2sWZzutBbhSzCfiZi9SjmdhcDqEiH7SmlYXLlyGMQ8OiIJ8H_OM1_2u_cz7L7kBuGCprlIO5zKW8un5zabNcEl3-iEX9nslP-G67Jd2-9a7y8i_irrT_C23Hxql',
           link: 'https://colecionogute.com.br/produtos/brinco-sela-cinza/'
         },
-        // Coleção Puffer (3 peças)
+        {
+          id: 'item-aurea-6',
+          name: 'Brinco Áurea M Branco',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC4m93aqiUHcOLoqKTqBJvwHwhiuJajjG5ZVmUX94hlyeV3LnPzXU4yZv76jJkbCLgNheLPyv80k3Dgrl-nle1-AeijkhI6yTCXYR626EZL_lr3sMsmbRkxUNhBluakIHQuT6I8-DI7F2DL2vOdS1t0lS0CZDuf5SJ0y0N5ZZvuiF3lwcXhvUZcfXP89LPVPPuSGArqtvrlJwqnZ1d3ZB-dd2dSB4IQELVJEC5BqC3zS9CELZ2vSy5s',
+          link: null
+        },
         {
           id: 'item-puffer-1',
           name: 'Brinco Puffer P Rosa Ballet',
-          collection: 'puffer',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC0qy-Ef0DDRtPozK-ICrHmjA2prnecTmB5aTTq3Sbbldsg_29-Ba_fFDyUSsaIOrw6WC6FDp6HZekGKU_2fPUz01XtdxZPy1eB8XtrJ6xi7l9fhXtkhZZaXauKaZG-ba-Io7WWTLVCI_cG2mddi5raLWyjdZwaunc-WBipHzz9DSBJvANdTJAOH-u2pUWdtU-_wmlLySMADrf5xrit6prp1-skXp0rurzJPN7u2cSqWS7yxylP2d5V',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCni-9ipi8e87R3uK2cLnjQnQPi2-F3k1XLZqvk8b6r_88eF0ZRWiHFzor0Zh1JXwCg-TWq8X4anhuzW6ZtphcOq4bEnOaMvR1tq-MbbZJR0lDxMKFjciMbbVri2EvYrrValfOHDgyNNMGhalmgq3ypJpDHIdxcs-GgGclmAVE_Z-VBhKvjpvG-eRa5gdIqfK8eU9pnI2n34qi288lOfHWArQ4yR8sOyrUXE-_D1BafpQqLFk-Fuenf',
           link: 'https://colecionogute.com.br/produtos/brinco-puffer-p-rosa-ballet-1ixpc/?entry_path=category&entry_category_id=32146357'
         },
         {
           id: 'item-puffer-2',
           name: 'Brinco Puffer M Rosa Ballet',
-          collection: 'puffer',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBXfBCfFvWbxyd2J2Kx4l_xEXhZ6R4elR6NXtffXR702xBVjrz3-CmyR-JcFFncaWHXuxJtakwZ9M3tQoEUHQMExPT8xmcBRTP-L2rn-nH0Of2-2ehtwN0FDHy7qtuCVmtoStk04quReoGeZtgULQxv4ig92FPfUjugHwXWXn2AYQhvT_FU2v0Wt_jSCcbIj3-bWpVfWoDG9_xD5KbGnPs6YnvwT9yeaurEXyYB64-Y7nHHZ3dtBzaW',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAC-gPFlh58D6Sn8QIfpgIJb26pVxiqSEdQ6PFeDjp7RoZu51Z2QcSsDzVrKDVj-oGnEvGck1RnwS8mQLsus1Zt3IlzugSRlMVnLc-YgHkBa47Qm8Wv448FYb_MxMVLyTvDXJ7lVgRYNwgWlmCXoRnnigNQFFBCwlFCGcD-S4XgT1DsPhT8JSRtLTgdCTzjilAhSLMOulbals7Tt6xC-cCxcW0Q0vcDxEG9e4B8OHOnttFmRj33Y78p',
           link: 'https://colecionogute.com.br/produtos/conjunto-brinco-puffer-p-colar-puffer-rosa-ballet/?entry_path=category&entry_category_id=32146357'
         },
         {
           id: 'item-puffer-3',
           name: 'Brinco Puffer G Rosa Ballet',
-          collection: 'puffer',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA7aOKLWrE2zwiEB7WU-d3_dhrszF9mT3p9TVgQiNdd56csjzEPnG7wmKrZwFV-Gqar3N9uB8gW5lBES9PqPqUyWFNvl1Klr7t8NFdJ7I1-u5PGb2iy9XEpzMq1OxqhUqf7ssEB0qk0t9qUsry1fzQXbgc4Dzun9HqLDe8mJ-qmx4ykXg-03qzzimT4wnkoBcJfqF8fx75kf8VE0rHs1duxNvAWSDePQFNGsk-Y47JPN6VVa4SPjdd-',
+          collection: 'aurea',
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDF3jrQAGAJJ810gkeZDxck0wp-9SVjsjBWrJ6_nbumJvYH1R5lVtxG8cochvLSLTDQEL2S_mvA2Hxq9acCUc4aHFAQZ6ZpqvtnG1ax3Sqd_WVNsiBAVfqa8t9W1Fih4CaoMd00tmSgjHOUpvsBeZdxjbA74YXg46gl8Q7o6niPXNGou2Rz4IkloIGqiBUJygm6T7z4yk1lklYuB7NTZtNUwKdzYEwHxZpXeLdEXggF3pdM12vdia3E',
           link: 'https://colecionogute.com.br/produtos/brinco-puffer-g-rosa-ballet-icj21/?entry_path=category&entry_category_id=32146357'
         }
       ];
@@ -491,8 +497,8 @@
       const COLLECTIONS = [
         { id: 'geral', name: 'Geral', description: 'Todas as peças' },
         { id: 'convexo', name: 'Convexo', description: '21 peças' },
-        { id: 'aurea', name: 'Áurea', description: '5 peças' },
-        { id: 'puffer', name: 'Puffer', description: '3 peças' },
+        { id: 'aurea', name: 'Áurea', description: '9 peças' },
+        { id: 'puffer', name: 'Puffer', emptyNote: 'Em breve' },
         { id: 'croma', name: 'Croma', emptyNote: 'Em breve' },
         { id: 'corcel', name: 'Corcel', emptyNote: 'Em breve' },
         { id: 'geo', name: 'Geo', emptyNote: 'Em breve' },
