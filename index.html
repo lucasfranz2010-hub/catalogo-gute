@@ -277,7 +277,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Curated Jewelry Items: Convexo + Áurea (sem duplicatas, peças Puffer transferidas para Áurea)
+      // Curated Jewelry Items: Convexo + Áurea (sem duplicatas)
       const JEWELRY_ITEMS = [
         // Coleção Convexo (21 peças únicas)
         { 
@@ -433,63 +433,72 @@
           name: 'Brinco Áurea P Preto',
           collection: 'aurea',
           src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBua8byw5cGWgW35ESB0LR3FMbWkRz5ndnbkuL9gkZoJGTrbcSOHRK2VVTufBd0TrvY1o2WmCFb8PXf6kSjCIFePiOT5tt4dkGh-otnxbhVU6JfNGVOYBK2ICkrv7s7FFa9oio0EBIp45nJW65wPG2f79q5ehS8xrffBS6CX3N8mNRY-DJJHXp5GqPkukI9GIp995bK7--bWnbckgKDX5c3PF55BOJrQeFtY5HtyJ9PE0USaz2fAfVz',
-          link: 'https://colecionogute.com.br/produtos/brinco-aurea-p-preto/?entry_path=category'
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-p-preto/?entry_path=category',
+          available: true
         },
         {
           id: 'item-aurea-2',
           name: 'Brinco Áurea P Vermelho',
           collection: 'aurea',
           src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBRuymB4C_LhH_6Zw0DgpmX3qwYFFWXOSmoF9FhOI0jpCcYCuvo7t9C_TGM7iIf0OsAj3Rgz0X9USfmAKU9luFlsgPXgr55VWToiajhMfnm904bXC54JHM66NK8aZr75IBJ4Md9hkgDXEVvSr8u9ZUIzq-Jqdy8CM6m4DjFICwjs_GNpol-mrzjRV61cgFL_ESJTyuSJwTKVvTnvCxAiEU8znCGt9kCw_oJIYj8rMEe4j35jain5_2d',
-          link: 'https://colecionogute.com.br/produtos/brinco-aurea-p-vermelho/?entry_path=category'
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-p-vermelho/?entry_path=category',
+          available: true
         },
         {
           id: 'item-aurea-3',
           name: 'Brinco Áurea P Branco',
           collection: 'aurea',
           src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAHUPgBJr9bLqJWCBY-w16deLlwOZPJqVoiCy8ktnba2vr2UwBauHQ_TrGjY4_1w79F-6nJCoAEYKyCdOCEiI_xA5s4zENlJrFG-4qCEg4jGswM7udSq7anaftRwtlsrEKfLehhI0R0Bdtj4vJuADmCaSbSbmq3LTbWzffhiO3Va8HeRyyRi3N_6jhVMAX1gVTjmM6VWOmhrGo-X4EWKyrMObl_Ie1dJaXr9UzmI3WVTZ37aoQprLFD',
-          link: null
+          link: null,
+          available: false
         },
         {
           id: 'item-aurea-4',
           name: 'Brinco Áurea M Preto',
           collection: 'aurea',
           src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDrbKLGs7XFUl9vvht1pIoxFfVYN1OlkiEQRLdSpFr0tEoQK5SvB2KNz0tCL717SX2yShU6icIaTod5q6S7pKVhiFnydnwcHoXh23fg_x5ivc25m7PpljMEkKNVWZj9q-P7LS1xUMzAkMao_rlz2lAIZknmXykaLbWVPhXGqrwF5eAPBJlvOPeSEsBn35gCD_PnHXJ9oNYLZE8bMSprqObWth35e3nQ-CoMW-WfsDAASFzkDEwXf4lS',
-          link: 'https://colecionogute.com.br/produtos/brinco-aurea-m-preto/?entry_path=category'
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-m-preto/?entry_path=category',
+          available: true
         },
         {
           id: 'item-aurea-5',
-          name: 'Brinco Áurea G Cinza',
+          name: 'Brinco Áurea P Branco',
           collection: 'aurea',
-          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDV9ZSlLLBstahyDtpX-HHcrylg4YLj0BeoPuM0id_aNUXb6SnxPzhw5xP4jFCyew2yaCaUkzCnPuPYZiD0X5IGkGXFjWo2kXB8R0GAkc_OpoAg6gNIiG8pS-kLy2sWZzutBbhSzCfiZi9SjmdhcDqEiH7SmlYXLlyGMQ8OiIJ8H_OM1_2u_cz7L7kBuGCprlIO5zKW8un5zabNcEl3-iEX9nslP-G67Jd2-9a7y8i_irrT_C23Hxql',
-          link: 'https://colecionogute.com.br/produtos/brinco-sela-cinza/'
+          src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDCXThqk_NccelPvpVu7NUmkOFf_ckRz3THC3F01mHCYZ5XyR2ziDtwWpt7ICGfZuEP7CY7qd5U0oVKzyl6us86D2Kh4WPn491LSzQK6XfVpoBnxj-EcQ6kogwpliA6JBer5eFQb1QdAwkP4wMBnANKpfYsDof-ACGLQJp74-t0V8Pie3UhHbXL4SgbqBfWuYBdAOVUusgQ8udDGHdqVO5SjMflUXhBbYAVifeH3dSAgzcBloCSY_6R',
+          link: null,
+          available: false
         },
         {
           id: 'item-aurea-6',
           name: 'Brinco Áurea M Branco',
           collection: 'aurea',
           src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC4m93aqiUHcOLoqKTqBJvwHwhiuJajjG5ZVmUX94hlyeV3LnPzXU4yZv76jJkbCLgNheLPyv80k3Dgrl-nle1-AeijkhI6yTCXYR626EZL_lr3sMsmbRkxUNhBluakIHQuT6I8-DI7F2DL2vOdS1t0lS0CZDuf5SJ0y0N5ZZvuiF3lwcXhvUZcfXP89LPVPPuSGArqtvrlJwqnZ1d3ZB-dd2dSB4IQELVJEC5BqC3zS9CELZ2vSy5s',
-          link: null
+          link: null,
+          available: false
         },
         {
           id: 'item-puffer-1',
           name: 'Brinco Áurea P Rosa Gloss',
           collection: 'aurea',
           src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCK2WEvAgr5w6XJCQk3Si9OHU8y57Hoi-Oc5Xa8ZXlAU6DWfbcBoISvpH2Uy2TgR-YNZATd11q4kKevtjuFDH2FSbfN8uCUJsV8vJ7P-W-QWRi_C7HYcqJg9cSNp0ccF3YJeqU8pQSRQwXR3neqLsjdCYP-hj-QC26j7QGpPcBN6kTb5_Fj60soCcrgNMr6p0vD8g5jPtKbyaWu_1J-5RtuCkApL3sIX7_-Dq0EWPBvRCh0jEXhetg8',
-          link: 'https://colecionogute.com.br/produtos/brinco-aurea-p-rosa-gloss-8ey7n/?entry_path=category&entry_category_id=32146358'
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-p-rosa-gloss-8ey7n/?entry_path=category&entry_category_id=32146358',
+          available: true
         },
         {
           id: 'item-puffer-2',
           name: 'Brinco Áurea M Rosa Gloss',
           collection: 'aurea',
           src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC7broK5gBSkkbcfUNehHVMDPB6a8S0lK_6SLY9dHlkYinPifqVn0g_MBggcsSCt2JXLtTH4f5IukcRmwzWAE1GyZLSbAnwHShGepDj2qpRYy_Cag9DhQ0XAof0Zn9wB0P0kX5fIgHXSiow3Z9rV1a2WPFPhaFzp7kIHYSEHJsPvfUZNalI9HkJTHtGfRASEmew52lzLWkJEadJ4c-kw6N1nSekjjYyUezHPWiURSP6I5Ypo4aQqbBO',
-          link: 'https://colecionogute.com.br/produtos/brinco-aurea-m-rosa-gloss-t1wwi/?entry_path=category&entry_category_id=32146358'
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-m-rosa-gloss-t1wwi/?entry_path=category&entry_category_id=32146358',
+          available: true
         },
         {
           id: 'item-puffer-3',
           name: 'Brinco Áurea G Rosa Gloss',
           collection: 'aurea',
           src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBqkwH1lUtEdF7E5XfzRMGa1kZ6ksTEGV398enlgm3O_SNMUrcJM4KiDCgPaLbfBig2p19EXNNUpPSUIdGHY8KI4AN286DvEIaru9vzLJASJ4PWER6NhCRbzh4UkFGQsyXsFKyG5j4uCieWPupvlmzBK65q3RpnG7Ma1h_2hbVva7fURXwKYBoFb2R7zKTMq-sBFB28_sqOn_J2BZez4Ao_FigmWtSh3KRroLqSSGgd3Xrn-49oRbF1',
-          link: 'https://colecionogute.com.br/produtos/brinco-aurea-g-rosa-gloss-1eoy1/?entry_path=category&entry_category_id=32146358'
+          link: 'https://colecionogute.com.br/produtos/brinco-aurea-g-rosa-gloss-1eoy1/?entry_path=category&entry_category_id=32146358',
+          available: true
         }
       ];
 
@@ -670,7 +679,8 @@
 
         // Buy button rendered exclusively for "Meus Desejos"
         if (showBuyButton) {
-          if (item.link) {
+          const isItemAvailable = item.available !== false && Boolean(item.link);
+          if (isItemAvailable) {
             const buyBtn = document.createElement('a');
             buyBtn.href = item.link;
             buyBtn.target = '_blank';
